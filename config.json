@@ -45,13 +45,6 @@
       "apkmirror_path": "appostrophe-ab/scrl",
       "display_name": "SCRL"
     },
-    "com.cloudflare.onedotonedotonedotone": {
-      "name": "warp",
-      "repo": "rushiranpise/morphe-patches",
-      "branch": "dev",
-      "apkmirror_path": "cloudflare-inc/1-1-1-1-faster-safer-internet",
-      "display_name": "1.1.1.1"
-    },
     "com.flightradar24free": {
       "name": "flightradar24",
       "repo": "rushiranpise/morphe-patches",

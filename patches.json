@@ -433,18 +433,6 @@
       "Spoof install source": false,
       "Unlock Premium": true
     },
-    "com.cloudflare.onedotonedotonedotone": {
-      "Disable Analytics / Telemetry": true,
-      "Disable PairIP license check": false,
-      "Disable SSL Pinning": false,
-      "Fix Firebase after re-signing": false,
-      "GmsCore support (MicroG)": false,
-      "Provide Original app certificate": false,
-      "Spoof WARP+ Unlimited UI": true,
-      "Spoof Widevine / DRM level": false,
-      "Spoof app signature": false,
-      "Spoof install source": false
-    },
     "com.flightradar24free": {
       "Disable PairIP license check": false,
       "Fix Firebase after re-signing": false,
