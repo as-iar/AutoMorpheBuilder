@@ -82,6 +82,7 @@
       "name": "x",
       "repo": "crimera/piko",
       "branch": "dev",
+      "pin_version": "12.19.1",
       "apkmirror_path": "x-corp/twitter",
       "display_name": "X"
     }
