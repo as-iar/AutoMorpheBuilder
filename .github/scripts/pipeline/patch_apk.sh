@@ -166,6 +166,13 @@ if grep -F 'Could not set option' "$PATCH_LOG" >&2; then
   exit 1
 fi
 
+# With no compatible patch the patcher still succeeds and writes the stock app;
+# signed and published, that replaces a patched install with an ordinary one.
+if ! grep -qF 'INFO: Applied: ' "$PATCH_LOG"; then
+  log_error "No patches were applied to $APP_ID v$APK_VERSION; refusing to publish the unpatched app"
+  exit 1
+fi
+
 # --- locate patched output -----------------------------------------------
 
 OUT_APK="$PATCHED_APK"

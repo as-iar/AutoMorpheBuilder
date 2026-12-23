@@ -161,6 +161,14 @@ describe('option values', () => {
     expect(check).toBeGreaterThan(script.indexOf('if ! run_patch unsigned'));
     expect(script.slice(check, script.indexOf('fi\n', check))).toMatch(/exit 1/);
   });
+
+  test('patch_apk.sh refuses to publish when no patch was applied', () => {
+    const script = fs.readFileSync(path.resolve(__dirname, '../pipeline/patch_apk.sh'), 'utf8');
+    const check = script.indexOf("if ! grep -qF 'INFO: Applied: ' \"$PATCH_LOG\"");
+    expect(check).toBeGreaterThan(script.indexOf('if ! run_patch unsigned'));
+    expect(check).toBeLessThan(script.indexOf('mv "$OUT_APK"'));
+    expect(script.slice(check, script.indexOf('fi\n', check))).toMatch(/exit 1/);
+  });
 });
 
 describe('validation', () => {

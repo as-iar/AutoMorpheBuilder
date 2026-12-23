@@ -7,7 +7,8 @@
 # the patches target but differ in code, which fails the same way every run.
 #
 # Behaviour:
-#   1. Only a `Failed to match the fingerprint` failure is retried.
+#   1. Only `Failed to match the fingerprint` and `Applying 0 patches` (the
+#      cached file is another build than the patches name) are retried.
 #   2. Download again with FRESH_DOWNLOAD=1: no apps/ cache, no tools/apks
 #      pre-downloaded file, no remembered or listed download URLs.
 #   3. If the new original(s) are byte-identical to the reused ones, fail:
@@ -24,8 +25,8 @@ set -Eeuo pipefail
 
 : "${APP_ID:?}" "${APP_NAME:?}" "${APKS_DIR:?}" "${RUNNER_TEMP:?}" "${GITHUB_WORKSPACE:?}" "${GITHUB_OUTPUT:?}"
 
-if ! grep -q 'Failed to match the fingerprint' "$RUNNER_TEMP/morphe_patch_${APP_NAME}.log"; then
-  echo "Not a fingerprint failure; not retrying."
+if ! grep -qE 'Failed to match the fingerprint|Applying 0 patches' "$RUNNER_TEMP/morphe_patch_${APP_NAME}.log"; then
+  echo "Not a sign of a wrong original; not retrying."
   exit 1
 fi
 

@@ -62,6 +62,12 @@ test('fails without patching when the fresh original is identical', () => {
   expect(fs.existsSync(path.join(dir, 'patched'))).toBe(false);
 });
 
+test('retries when no patch was compatible with the cached build', () => {
+  fs.writeFileSync(log, 'INFO: Applying 0 patches...');
+  fs.writeFileSync(path.join(apps, 'a.apk'), 'old');
+  expect(run({ 'a.apk': 'new' }).status).toBe(0);
+});
+
 test('does not retry a failure that is not a fingerprint mismatch', () => {
   fs.writeFileSync(log, 'OutOfMemoryError');
   const r = run({ 'a.apk': 'new' });
