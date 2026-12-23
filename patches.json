@@ -584,7 +584,7 @@
       "Customize side bar items": true,
       "Customize timeline top bar": true,
       "Delete from database": true,
-      "Disable Play Store updates": false,
+      "Disable Play Store updates": true,
       "Disable auto timeline scroll on launch": true,
       "Disable chirp font": true,
       "Download patch": true,
