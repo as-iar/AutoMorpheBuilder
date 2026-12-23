@@ -71,13 +71,6 @@
       "apkmirror_path": "telegram-fz-llc/telegram",
       "display_name": "Telegram"
     },
-    "com.instagram.android": {
-      "name": "instagram",
-      "repo": "crimera/piko",
-      "branch": "dev",
-      "apkmirror_path": "instagram/instagram-instagram",
-      "display_name": "Instagram"
-    },
     "com.twitter.android": {
       "name": "x",
       "repo": "crimera/piko",
