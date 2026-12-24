@@ -2,7 +2,7 @@
   "heval99/Heval-Morphe-Patches": {
     "com.sofascore.results": {
       "24-hour time": true,
-      "AMOLED black": false,
+      "AMOLED black": true,
       "Accent colours": true,
       "Animation speed": true,
       "Block marketing notifications": true,
