@@ -1,0 +1,50 @@
+name: Use my own original APKs
+
+# For apps whose exact build the download sites won't give to a bot (Instagram).
+# Put the original from APKMirror, name unchanged, in the draft release
+# "my-originals" (only the owner sees drafts). This places it in the APK cache,
+# where the build looks first. Kept out of morphe-build.yml because a change
+# there rebuilds every app.
+# Daily, because GitHub drops caches unused for 7 days and a failed build can
+# cache the wrong file again.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *"
+
+permissions: {}
+
+jobs:
+  cache-originals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # drafts are invisible to read-only tokens
+    steps:
+      - name: Get my Instagram original
+        id: get
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          APP_ID: com.instagram.android
+        run: |
+          mkdir apps
+          id="$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '.[] | select(.draft and .name == "my-originals") | .id')"
+          [ -n "$id" ] || { echo "::notice::No my-originals draft; nothing to do."; exit 0; }
+          # Newest upload wins. Names look like <app>_<version>-<build>_..._apkmirror.com.apkm
+          read -r asset name < <(gh api "repos/$GH_REPO/releases/$id" --jq "[.assets[] | select(.name | startswith(\"${APP_ID}_\"))] | sort_by(.created_at) | last | select(.) | \"\(.id) \(.name)\"") || true
+          [ -n "${name:-}" ] || { echo "::notice::No $APP_ID file in the draft."; exit 0; }
+          version="${name#"${APP_ID}"_}"
+          version="${version%%-*}"
+          [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]] || { echo "::error::Can't read the version from $name; keep APKMirror's file name."; exit 1; }
+          gh api -H 'Accept: application/octet-stream' "repos/$GH_REPO/releases/assets/$asset" > "apps/$name"
+          unzip -tq "apps/$name"
+          echo "key=apk-$APP_ID-$version-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+      - name: Save it where the build looks first
+        # Same path and key shape as "Save APK cache" in morphe-build.yml.
+        if: steps.get.outputs.key != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: apps
+          key: ${{ steps.get.outputs.key }}
